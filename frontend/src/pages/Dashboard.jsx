@@ -1,18 +1,16 @@
-import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
-import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
 import StatusCard from "../components/StatusCard";
-import PredictionPanel from "../components/PredictionPanel";
 import ClimateMap from "../components/ClimateMap";
-import Analytics from "../components/Analytics";
-import ClimateSimulator from "../components/ClimateSimulator";
+import ClimateChart from "../components/ClimateChart";
+import PredictionPanel from "../components/PredictionPanel";
 
 function Dashboard() {
   return (
     <div
       style={{
         display: "flex",
-        background: "#08121f",
+        background: "#071426",
         minHeight: "100vh",
       }}
     >
@@ -22,33 +20,94 @@ function Dashboard() {
         style={{
           flex: 1,
           padding: "30px",
-          color: "white",
         }}
       >
         <Navbar />
 
+        {/* Status Cards */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
+            gridTemplateColumns: "repeat(4,1fr)",
             gap: "20px",
             marginTop: "30px",
           }}
         >
-          <StatusCard title="Rainfall" value="12.4 mm" color="#4FC3F7" />
-          <StatusCard title="Temperature" value="34°C" color="#FFA726" />
-          <StatusCard title="Flood Risk" value="LOW" color="#66BB6A" />
-          <StatusCard title="AI Confidence" value="94%" color="#AB47BC" />
+          <StatusCard
+            title="Average Rainfall"
+            value="18.4 mm"
+            color="#3DDC84"
+            icon="🌧"
+          />
+
+          <StatusCard
+            title="Temperature"
+            value="31.7°C"
+            color="#FFB347"
+            icon="🌡"
+          />
+
+          <StatusCard
+            title="Flood Risk"
+            value="LOW"
+            color="#00E676"
+            icon="🚨"
+          />
+
+          <StatusCard
+            title="AI Confidence"
+            value="96.4%"
+            color="#1E90FF"
+            icon="🤖"
+          />
         </div>
 
-        <PredictionPanel />
+        {/* Map */}
+        <div
+          style={{
+            marginTop: "30px",
+          }}
+        >
+          <ClimateMap />
+        </div>
 
-        <ClimateMap />
+        {/* Chart BELOW Map */}
+        <div
+          style={{
+            marginTop: "20px",
+          }}
+        >
+          <ClimateChart />
+        </div>
 
-        <Analytics />
-        <ClimateSimulator />
+        {/* Bottom Section */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "20px",
+            marginTop: "30px",
+          }}
+        >
+          <PredictionPanel />
 
-        <Footer />
+          <div
+            style={{
+              background: "#0D223D",
+              borderRadius: "18px",
+              padding: "25px",
+              color: "white",
+              border: "1px solid #12385D",
+            }}
+          >
+            <h2>Recent Insights</h2>
+
+            <p>🌧 Heavy rainfall expected over Northeast India.</p>
+            <p>🌡 Temperature likely to rise in Northwest India.</p>
+            <p>⚠ Moderate flood risk detected in Assam.</p>
+            <p>🤖 AI model confidence remains high.</p>
+          </div>
+        </div>
       </div>
     </div>
   );

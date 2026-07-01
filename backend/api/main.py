@@ -1,5 +1,4 @@
 from pathlib import Path
-
 import joblib
 import pandas as pd
 
@@ -15,13 +14,23 @@ from pydantic import BaseModel
 app = FastAPI(title="ClimateTwin AI API")
 
 
+# ============================================================
+# CORS FIX
+# ============================================================
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:5175",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:5175",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 # ============================================================
 # Paths
@@ -30,8 +39,8 @@ app.add_middleware(
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 MODEL_PATH = PROJECT_ROOT / "models" / "rainfall_model.pkl"
-
 DATASET_PATH = PROJECT_ROOT / "datasets" / "processed" / "climate_dataset_2020.csv"
+
 
 # ============================================================
 # Load Model
@@ -39,10 +48,10 @@ DATASET_PATH = PROJECT_ROOT / "datasets" / "processed" / "climate_dataset_2020.c
 
 model = joblib.load(MODEL_PATH)
 
+
 # ============================================================
 # Input Schema
 # ============================================================
-
 
 class ClimateInput(BaseModel):
     lat: float
@@ -57,14 +66,13 @@ class ClimateInput(BaseModel):
 
 @app.get("/")
 def home():
-
     return {
         "message": "🌍 ClimateTwin AI API is running!"
     }
 
 
 # ============================================================
-# Prediction
+# Prediction Endpoint
 # ============================================================
 
 @app.post("/predict")
@@ -85,27 +93,25 @@ def predict(data: ClimateInput):
 
 
 # ============================================================
-# Climate Dataset
+# Climate Data Endpoint
 # ============================================================
 
 @app.get("/climate-data")
 def climate_data():
-
     df = pd.read_csv(DATASET_PATH)
 
-    # Keep response fast
+    # Keep API fast
     df = df.head(3000)
 
     return df.to_dict(orient="records")
 
 
 # ============================================================
-# Analytics
+# Analytics Endpoint
 # ============================================================
 
 @app.get("/analytics")
 def analytics():
-
     df = pd.read_csv(DATASET_PATH)
 
     df["time"] = pd.to_datetime(df["time"])
@@ -119,5 +125,4 @@ def analytics():
     daily.columns = ["day", "rain"]
 
     return daily.to_dict(orient="records")
-       
     
